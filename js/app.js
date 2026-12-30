@@ -19,21 +19,21 @@
     });
   }
   const pages = [
-    { id: "dashboard", label: "Executive Dashboard", href: "../dashboard/dashboard.html", icon: "grid", group: "Overview" },
-    { id: "production", label: "Production Room", href: "../production/production.html", icon: "factory", group: "Production & FDA" },
-    { id: "inventory", label: "Inventory & Stores", href: "../inventory/inventory.html", icon: "boxes", group: "Production & FDA" },
-    { id: "sales", label: "Daily Sales & Cash Z", href: "../sales/sales.html", icon: "receipt", group: "Sales & Fleet" },
-    { id: "expenses", label: "Daily Expenses", description: "Log operating expenses across Cash, MTN MoMo and Bank", href: "../modules/index.html?view=expenses", icon: "receipt", group: "Sales & Fleet" },
-    { id: "dispatch", label: "Dispatch Waybills", description: "Issue water waybills, track delivery and manage balances", href: "../modules/index.html?view=dispatch", icon: "truck", group: "Sales & Fleet" },
-    { id: "tricycle", label: "Tricycle Rounds", description: "Track daily trips, returns, collections and rider variance", href: "../modules/index.html?view=tricycle", icon: "route", group: "Sales & Fleet" },
-    { id: "credit", label: "Credit & Receivables", description: "Track distributor balances, due dates and repayments", href: "../modules/index.html?view=credit", icon: "credit", group: "Sales & Fleet" },
-    { id: "bank", label: "Bank Deposits & Withdrawals", description: "Track bank lodgements, withdrawals and running balances", href: "../modules/index.html?view=bank", icon: "bank", group: "Finance & Bank" },
-    { id: "ledger", label: "Financial Ledger", description: "Cash drawer, mobile money, bank tracking and profit allocation", href: "../modules/index.html?view=ledger", icon: "chart", group: "Finance & Bank" },
-    { id: "statement", label: "Financial Statement", description: "Profit & loss, balance sheet, cash flow and books of account", href: "../modules/index.html?view=statement", icon: "file", group: "Finance & Bank" },
-    { id: "hr", label: "HR, Grades & Letters", description: "Employee bio-data, pay bands, statutory IDs and appointment letters", href: "../modules/index.html?view=hr", icon: "users", group: "People & System" },
-    { id: "payroll", label: "HR Payroll & SSNIT", href: "../payroll/payroll.html", icon: "users", group: "People & System" },
-    { id: "aper", label: "APER Evaluations", href: "../aper/aper.html", icon: "clipboard", group: "People & System" },
-    { id: "settings", label: "Settings, Audit & Backup", href: "../settings/settings.html", icon: "settings", group: "People & System" }
+    { id: "dashboard", label: "Executive Dashboard", href: "dashboard.html", icon: "grid", group: "Overview" },
+    { id: "production", label: "Production Room", href: "production.html", icon: "factory", group: "Production & FDA" },
+    { id: "inventory", label: "Inventory & Stores", href: "inventory.html", icon: "boxes", group: "Production & FDA" },
+    { id: "sales", label: "Daily Sales & Cash Z", href: "sales.html", icon: "receipt", group: "Sales & Fleet" },
+    { id: "expenses", label: "Daily Expenses", description: "Log operating expenses across Cash, MTN MoMo and Bank", href: "modules.html?view=expenses", icon: "receipt", group: "Sales & Fleet" },
+    { id: "dispatch", label: "Dispatch Waybills", description: "Issue water waybills, track delivery and manage balances", href: "modules.html?view=dispatch", icon: "truck", group: "Sales & Fleet" },
+    { id: "tricycle", label: "Tricycle Rounds", description: "Track daily trips, returns, collections and rider variance", href: "modules.html?view=tricycle", icon: "route", group: "Sales & Fleet" },
+    { id: "credit", label: "Credit & Receivables", description: "Track distributor balances, due dates and repayments", href: "modules.html?view=credit", icon: "credit", group: "Sales & Fleet" },
+    { id: "bank", label: "Bank Deposits & Withdrawals", description: "Track bank lodgements, withdrawals and running balances", href: "modules.html?view=bank", icon: "bank", group: "Finance & Bank" },
+    { id: "ledger", label: "Financial Ledger", description: "Cash drawer, mobile money, bank tracking and profit allocation", href: "modules.html?view=ledger", icon: "chart", group: "Finance & Bank" },
+    { id: "statement", label: "Financial Statement", description: "Profit & loss, balance sheet, cash flow and books of account", href: "modules.html?view=statement", icon: "file", group: "Finance & Bank" },
+    { id: "hr", label: "HR, Grades & Letters", description: "Employee bio-data, pay bands, statutory IDs and appointment letters", href: "modules.html?view=hr", icon: "users", group: "People & System" },
+    { id: "payroll", label: "HR Payroll & SSNIT", href: "payroll.html", icon: "users", group: "People & System" },
+    { id: "aper", label: "APER Evaluations", href: "aper.html", icon: "clipboard", group: "People & System" },
+    { id: "settings", label: "Settings, Audit & Backup", href: "settings.html", icon: "settings", group: "People & System" }
   ];
   const icons = {
     grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -60,13 +60,13 @@
   const shell = document.createElement("div");
   shell.innerHTML = `
     <aside class="app-sidebar" id="app-sidebar" aria-label="Primary navigation">
-      <a class="brand" href="../dashboard/dashboard.html">
+      <a class="brand" href="dashboard.html">
         <span class="brand-mark">${svg("factory")}</span>
         <span><span class="brand-name">NSOROMA</span><span class="brand-subtitle">AquaLedger Pro · v7.2</span></span>
       </a>
       <div class="nav-caption">Operations</div>
       <nav class="nav-links">${[...new Set(pages.map((page) => page.group))].map((group) => `<div class="nav-group"><div class="nav-caption">${group}</div>${pages.filter((page) => page.group === group).map((page) => `<a class="nav-link" href="${page.href}" ${page.id === pageId ? 'aria-current="page"' : ""}>${svg(page.icon)}<span>${page.label}</span>${page.id === "tricycle" ? '<span class="nav-badge">3</span>' : page.id === "credit" ? '<span class="nav-badge danger">4</span>' : ""}</a>`).join("")}</div>`).join("")}</nav>
-      <div class="sidebar-bottom"><div class="facility"><span><span class="facility-title">Gilbert Jonathan Nyamekye</span><span class="facility-copy">Administrator · Nsoroma Works</span></span></div><a class="sign-out" href="../dashboard/dashboard.html">↪ Sign Out</a></div>
+      <div class="sidebar-bottom"><div class="facility"><span><span class="facility-title">Gilbert Jonathan Nyamekye</span><span class="facility-copy">Administrator · Nsoroma Works</span></span></div><a class="sign-out" href="dashboard.html">↪ Sign Out</a></div>
     </aside>
     <div class="workspace">
       <header class="topbar">

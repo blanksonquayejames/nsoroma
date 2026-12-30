@@ -143,7 +143,7 @@
             ${input("ledger-description", "Description", "text", 'placeholder="Journal narration"')}
             ${input("ledger-amount", "Amount (₵)", "number", 'min="0.01" step="0.01" placeholder="0.00"')}
           `)}
-          <p><a class="btn btn-secondary btn-small" href="../modules/index.html?view=statement">Open Financial Statement</a></p>
+          <p><a class="btn btn-secondary btn-small" href="modules.html?view=statement">Open Financial Statement</a></p>
         `)}
         ${card("Net Profit Allocation", "Adjust percentages; the total should equal 100%.", `
           <div class="allocation-list">
